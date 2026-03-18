@@ -1,0 +1,68 @@
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  Home, Info, Activity, Package, BarChart3, MapPin, 
+  Phone, Mail, Send, Facebook, Twitter, Linkedin, Instagram,
+  ChevronDown, Menu, X
+} from 'lucide-react'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Process from './components/Process'
+import Products from './components/Products'
+import Impact from './components/Impact'
+import RecyclingPlant from './components/RecyclingPlant'
+import BusinessModel from './components/BusinessModel'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+
+function App() {
+  const [loading, setLoading] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50)
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-primary-green to-primary-blue flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="loading-spinner"></div>
+          <div className="text-white text-xl font-medium">Loading WrapCycle...</div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-white">
+      <Navbar scrolled={scrolled} mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+      
+      <main>
+        <Hero />
+        <About />
+        <Process />
+        <Products />
+        <Impact />
+        <RecyclingPlant />
+        <BusinessModel />
+        <Contact />
+      </main>
+      
+      <Footer />
+    </div>
+  )
+}
+
+export default App

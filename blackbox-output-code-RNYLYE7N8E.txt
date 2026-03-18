@@ -1,0 +1,134 @@
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  ChevronDown, Menu, X, Home, Info, Activity, Package, 
+  BarChart3, MapPin
+} from 'lucide-react'
+
+const Navbar = ({ scrolled, mobileMenuOpen, setMobileMenuOpen }) => {
+  const [hoveredItem, setHoveredItem] = useState(null)
+
+  const navItems = [
+    { name: 'Home', href: '#home', icon: Home },
+    { name: 'About', href: '#about', icon: Info },
+    { name: 'Process', href: '#process', icon: Activity },
+    { name: 'Products', href: '#products', icon: Package },
+    { name: 'Impact', href: '#impact', icon: BarChart3 },
+    { name: 'Contact', href: '#contact', icon: MapPin },
+  ]
+
+  return (
+    <motion.nav 
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled 
+          ? 'bg-white/95 backdrop-blur-xl shadow-xl border-b border-gray-100' 
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4 lg:py-6">
+          {/* Logo */}
+          <motion.a 
+            href="#home"
+            className="flex items-center gap-3 group"
+            whileHover={{ scale: 1.05 }}
+          >
+            <div className="w-12 h-12 bg-gradient-to-r from-primary-green to-primary-blue rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+              <span className="text-2xl font-bold text-white">WC</span>
+            </div>
+            <div>
+              <h1 className="text-2xl lg:text-3xl font-bold bg-gradient-to-r from-primary-green via-primary-blue to-emerald-600 bg-clip-text text-transparent">
+                WrapCycle
+              </h1>
+              <p className="text-xs text-gray-500 font-medium">EcoWrap Industries</p>
+            </div>
+          </motion.a>
+
+          {/* Desktop Menu */}
+          <div className="hidden lg:flex items-center gap-2">
+            {navItems.map((item, index) => (
+              <motion.a
+                key={item.name}
+                href={item.href}
+                className={`flex items-center gap-2 px-4 py-2 rounded-2xl font-medium transition-all duration-300 relative group ${
+                  hoveredItem === index
+                    ? 'text-primary-green bg-primary-green/10'
+                    : 'text-gray-700 hover:text-primary-green'
+                }`}
+                onHoverStart={() => setHoveredItem(index)}
+                onHoverEnd={() => setHoveredItem(null)}
+                whileHover={{ scale: 1.05, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <item.icon className="w-5 h-5" />
+                {item.name}
+                <motion.div
+                  className="absolute -bottom-2 left-1/2 w-0 h-0.5 bg-gradient-to-r from-primary-green to-primary-blue rounded-full"
+                  animate={hoveredItem === index ? { width: '100%', x: '-50%' } : { width: 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </motion.a>
+            ))}
+          </div>
+
+          {/* CTA Button */}
+          <motion.a
+            href="#contact"
+            className="btn-primary hidden lg:flex"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            Get Started
+          </motion.a>
+
+          {/* Mobile menu button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-gray-100"
+          >
+            <div className="px-4 py-8 space-y-4">
+              {navItems.map((item) => (
+                <motion.a
+                  key={item.name}
+                  href={item.href}
+                  className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-primary-green/5 to-primary-blue/5 text-lg font-medium hover:from-primary-green/20 hover:to-primary-blue/20 transition-all"
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <item.icon className="w-6 h-6 text-primary-green" />
+                  {item.name}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#contact"
+                className="btn-primary w-full justify-center mt-4"
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Get Started
+              </motion.a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
+  )
+}
+
+export default Navbar

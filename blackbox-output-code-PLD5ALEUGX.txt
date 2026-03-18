@@ -1,0 +1,29 @@
+import { motion } from 'framer-motion'
+import { AlertTriangle, CheckCircle, Target } from 'lucide-react'
+
+const About = () => {
+  return (
+    <section id="about" className="section-padding bg-gradient-to-b from-gray-50 to-white">
+      <div className="max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary-green to-primary-blue bg-clip-text text-transparent mb-6">
+            Solving the Plastic Wrapper Crisis
+          </h2>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            Plastic wrappers make up 40% of plastic waste but are nearly impossible to recycle through traditional methods.
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+          {/* Problem & Solution */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.
